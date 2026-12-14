@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a101c;
+  --ink: #e6edf6;
+  --mute: #8fa0b8;
+  --acc: #38bdf8;
+}
+
+* {
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Inter Tight', Inter, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+input[type='range'] {
+  accent-color: var(--acc);
+  width: 100%;
+  height: 28px;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* "?" tooltip bubble */
+.tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #3a4b66;
+  color: var(--mute);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: help;
+  flex: none;
+}
+.tipbox {
+  display: none;
+  position: absolute;
+  left: -10px;
+  top: 22px;
+  z-index: 60;
+  width: 260px;
+  padding: 10px 12px;
+  background: #18243a;
+  border: 1px solid #2d3f5c;
+  border-radius: 8px;
+  color: #d6e0ee;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  text-align: left;
+  white-space: normal;
+}
+.tip:hover .tipbox,
+.tip:focus .tipbox {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
